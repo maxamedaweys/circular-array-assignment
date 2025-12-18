@@ -1,0 +1,109 @@
+import java.util.Scanner;
+
+class CircularArray {
+
+    int[] arr;
+    int size;
+    int count = 0;   // number of elements
+
+    // Constructor
+    CircularArray(int size) {
+        this.size = size;
+        arr = new int[size];
+    }
+
+    // 1. Assign array using Scanner
+    void inputElements() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter elements:");
+        for (int i = 0; i < size; i++) {
+            arr[i] = sc.nextInt();
+            count++;
+        }
+    }
+
+    // 2. Check duplicate elements
+    void checkDuplicates() {
+        boolean found = false;
+        for (int i = 0; i < count; i++) {
+            for (int j = i + 1; j < count; j++) {
+                if (arr[i] == arr[j]) {
+                    System.out.println("Duplicate found: " + arr[i]);
+                    found = true;
+                }
+            }
+        }
+        if (!found) {
+            System.out.println("No duplicate elements.");
+        }
+    }
+
+    // Add element (circular)
+    void add(int value) {
+        if (count == size) {
+            System.out.println("Array is full.");
+            return;
+        }
+        arr[count % size] = value;
+        count++;
+        System.out.println("Element added.");
+    }
+
+    // Remove element
+    void remove() {
+        if (count == 0) {
+            System.out.println("Array is empty.");
+            return;
+        }
+        count--;
+        System.out.println("Last element removed.");
+    }
+
+    // Display elements
+    void display() {
+        if (count == 0) {
+            System.out.println("Array is empty.");
+            return;
+        }
+        System.out.print("Elements: ");
+        for (int i = 0; i < count; i++) {
+            System.out.print(arr[i] + " ");
+        }
+        System.out.println();
+    }
+
+    // Search element
+    void search(int key) {
+        for (int i = 0; i < count; i++) {
+            if (arr[i] == key) {
+                System.out.println("Element found at index: " + i);
+                return;
+            }
+        }
+        System.out.println("Element not found.");
+    }
+
+    // Main method
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int size = sc.nextInt();
+
+        CircularArray ca = new CircularArray(size);
+
+        ca.inputElements();
+        ca.checkDuplicates();
+        ca.display();
+
+        ca.add(10);
+        ca.display();
+
+        ca.remove();
+        ca.display();
+
+        System.out.print("Enter element to search: ");
+        int key = sc.nextInt();
+        ca.search(key);
+    }
+}
